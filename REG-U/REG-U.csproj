@@ -17,4 +17,8 @@
       </Page>
     </ItemGroup>
 
+    <ItemGroup>
+        <Resource Include="Assets\Typeface\JetBrainsMono-2.304\fonts\ttf\*.ttf" />
+    </ItemGroup>
+
 </Project>

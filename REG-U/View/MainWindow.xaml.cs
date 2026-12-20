@@ -24,20 +24,21 @@ public partial class MainWindow : Window
         sb.AppendLine($"Active sessions: {sessions.Count}");
         sb.AppendLine();
         
+        Console.WriteLine(sb.ToString());
+        
         foreach (var session in sessions)
         {
-            var props = await session.TryGetMediaPropertiesAsync();
+            var info = await session.TryGetMediaPropertiesAsync();
             var playback = session.GetPlaybackInfo();
 
             sb.AppendLine($"App:    {session.SourceAppUserModelId}");
-            sb.AppendLine($"Title:  {props.Title}");
-            sb.AppendLine($"Artist: {props.Artist}");
-            sb.AppendLine($"Status: {playback.PlaybackStatus}");
-            sb.AppendLine($"Controls: {playback.Controls}");
-            sb.AppendLine($"TrackNumb: {props.TrackNumber}");
+            //Get Title Cover
+            sb.AppendLine($"Title:  {info.Title}");
+            sb.AppendLine($"Artist: {info.Artist}");
+            //Get availability of media controls for controlling which UI will be used
             sb.AppendLine();
         }
-
+        
         Console.WriteLine(sb.ToString());
         
     }

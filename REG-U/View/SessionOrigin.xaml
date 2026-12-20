@@ -1,0 +1,63 @@
+<UserControl x:Class="REG_U.View.SessionOrigin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:view="clr-namespace:REG_U.View"
+             mc:Ignorable="d"
+             d:DesignHeight="168" d:DesignWidth="280"
+             d:DataContext="{d:DesignInstance Type=view:SessionOrigin}">
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/> <!--Title Card-->
+            <RowDefinition Height="5"/> <!--Spacer-->
+            <RowDefinition Height="143"/> <!--Cards-->
+        </Grid.RowDefinitions>
+        
+        <Border 
+        Grid.Row="0"
+        Background="{StaticResource Origin01Brush}"
+        CornerRadius="3,3,0,0"/> <!--Title Card Background-->
+        
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/> <!--Title-->
+                <ColumnDefinition Width="160"/>  <!--VE-->
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock 
+            Grid.Column="0"
+            Text="{Binding sb,FallbackValue=TITLE}"
+            FontFamily="{StaticResource JetBrainsMono}"
+            FontSize="13"
+            FontWeight="ExtraBold"
+            Foreground="White"
+            Margin="5,0,0,0"
+            VerticalAlignment="Center"/> <!--Title-->
+            
+            <!--Implement Dynamic VE-->
+        </Grid>
+        
+        
+        <ScrollViewer 
+            Grid.Row="2" 
+            VerticalScrollBarVisibility="Auto">
+            
+            <ScrollViewer.Resources>
+                <Style TargetType="{x:Type ScrollBar}">
+                    <Setter Property="Width" Value="0"/>
+                    <Setter Property="MinWidth" Value="0"/>
+                </Style>
+            </ScrollViewer.Resources>
+            
+            <ItemsControl ItemsSource="{Binding Sessions}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <view:SessionCard/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+        </ScrollViewer> <!--Activities-->
+    </Grid>
+</UserControl>
