@@ -19,9 +19,71 @@
         Background="Red">
             <!--Insert image here-->
         </Border> <!--Cover-->
+        <Border 
+        Grid.Column="2"
+        CornerRadius="0,5,5,0"
+        Background="#292929">
+            <!--Insert image here-->
+        </Border> <!--Cover-->
         
-        <Grid Grid.Column="2">
-            <Grid></Grid>
+        <Grid 
+            Grid.Column="2"
+            Width="118" Height="118">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="20"/> <!--Title-->
+                <RowDefinition Height="10"/> <!--Artist-->
+                <RowDefinition Height="37"/> <!--Spacer-->
+                <RowDefinition Height="16"/> <!--Volume-->
+                <RowDefinition Height="5"/> <!--Spacer-->
+                <RowDefinition Height="30"/> <!--Controls-->
+            </Grid.RowDefinitions>
+            
+            <TextBlock 
+                Grid.Row="0"
+                Text="Title"
+                Foreground="#DADADA"
+                FontFamily="{StaticResource JetBrainsMono}"
+                FontSize="12"
+                FontWeight="Bold"/> <!--Title-->
+            
+            <TextBlock 
+                Grid.Row="1"
+                Text="Artist"
+                Foreground="#B1B1B1"
+                FontFamily="{StaticResource JetBrainsMono}"
+                FontSize="10"
+                FontWeight="Regular"/> <!--Artist-->
+            
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="98"/> <!--Bar-->
+                    <ColumnDefinition Width="4"/> <!--Spacer-->
+                    <ColumnDefinition Width="16"/> <!--Mute Button-->
+                </Grid.ColumnDefinitions>
+                
+                <Border 
+                Grid.Column="0" 
+                Background="Gray"/> <!--Bar Background-->
+                
+                <ToggleButton
+                    Grid.Column="2"
+                    Background="Gray">
+                    <!--Insert dynamic icon here-->
+                </ToggleButton> <!--Mute Button-->
+                
+            </Grid> <!--Volume-->
+            
+            <Grid Grid.Row="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30"/> <!--Previous-->
+                    <ColumnDefinition Width="4"/> <!--Spacer-->
+                    <ColumnDefinition Width="50"/> <!--Pause/Play Button-->
+                    <ColumnDefinition Width="4"/> <!--Spacer-->
+                    <ColumnDefinition Width="30"/> <!--Next-->
+                </Grid.ColumnDefinitions>
+                
+                
+            </Grid> <!--Controls-->
         </Grid>
         
     </Grid>
