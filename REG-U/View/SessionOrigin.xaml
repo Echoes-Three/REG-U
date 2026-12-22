@@ -16,7 +16,7 @@
         
         <Border 
         Grid.Row="0"
-        Background="{StaticResource Origin01Brush}"
+        Background="{StaticResource ElectricAqua-O1Brush}"
         CornerRadius="3,3,0,0"/> <!--Title Card Background-->
         
         <Grid Grid.Row="0">
@@ -58,6 +58,6 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             
-        </ScrollViewer> <!--Activities-->
+        </ScrollViewer> <!--Cards-->
     </Grid>
 </UserControl>

@@ -17,8 +17,9 @@
         Grid.Column="0"
         CornerRadius="5,0,0,5"
         Background="Red">
-            <!--Insert image here-->
+            <Image Source="{Binding }"></Image>
         </Border> <!--Cover-->
+        
         <Border 
         Grid.Column="2"
         CornerRadius="0,5,5,0"
@@ -41,7 +42,7 @@
             <TextBlock 
                 Grid.Row="0"
                 Text="Title"
-                Foreground="#DADADA"
+                Foreground="{StaticResource SilkPolymerBrush}"
                 FontFamily="{StaticResource JetBrainsMono}"
                 FontSize="12"
                 FontWeight="Bold"/> <!--Title-->
@@ -49,7 +50,7 @@
             <TextBlock 
                 Grid.Row="1"
                 Text="Artist"
-                Foreground="#B1B1B1"
+                Foreground="{StaticResource SyntheticFiberBrush}"
                 FontFamily="{StaticResource JetBrainsMono}"
                 FontSize="10"
                 FontWeight="Regular"/> <!--Artist-->
@@ -63,11 +64,12 @@
                 
                 <Border 
                 Grid.Column="0" 
-                Background="Gray"/> <!--Bar Background-->
+                Background="{StaticResource Silicon-014Brush}"/> <!--Bar Background-->
                 
                 <ToggleButton
                     Grid.Column="2"
-                    Background="Gray">
+                    Background="{StaticResource Silicon-014Brush}"
+                    Style="{StaticResource BasicToggleButton}">
                     <!--Insert dynamic icon here-->
                 </ToggleButton> <!--Mute Button-->
                 
@@ -82,6 +84,25 @@
                     <ColumnDefinition Width="30"/> <!--Next-->
                 </Grid.ColumnDefinitions>
                 
+                
+                <Button
+                    Grid.Column="0"
+                    Background="{StaticResource Silicon-014Brush}"
+                    Style="{StaticResource BasicButton}">
+                    
+                </Button>
+                <Button
+                    Grid.Column="2"
+                    Background="{StaticResource Silicon-014Brush}"
+                    Style="{StaticResource BasicButton}">
+                    
+                </Button>
+                <Button
+                    Grid.Column="4"
+                    Background="{StaticResource Silicon-014Brush}"
+                    Style="{StaticResource BasicButton}">
+                    
+                </Button>
                 
             </Grid> <!--Controls-->
         </Grid>

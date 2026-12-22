@@ -1,12 +1,11 @@
 ﻿using System.Text;
-using System.Windows;
+using System.Windows;using System.Windows.Controls;
 using Windows.Media.Control;
+using Windows.Storage.Streams;
+using DataReader = Windows.Storage.Streams.DataReader;
 
 namespace REG_U.View;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
 public partial class MainWindow : Window
 {
     public MainWindow()
@@ -24,12 +23,14 @@ public partial class MainWindow : Window
         sb.AppendLine($"Active sessions: {sessions.Count}");
         sb.AppendLine();
         
+        Byte[] cover;
+        
         Console.WriteLine(sb.ToString());
         
         foreach (var session in sessions)
         {
             var info = await session.TryGetMediaPropertiesAsync();
-            var playback = session.GetPlaybackInfo();
+            var thumbnailRef =  info?.Thumbnail;
 
             sb.AppendLine($"App:    {session.SourceAppUserModelId}");
             //Get Title Cover
@@ -37,6 +38,22 @@ public partial class MainWindow : Window
             sb.AppendLine($"Artist: {info.Artist}");
             //Get availability of media controls for controlling which UI will be used
             sb.AppendLine();
+
+            if (thumbnailRef != null)
+            {
+                using IRandomAccessStream stream = await thumbnailRef.OpenReadAsync();
+
+                if (stream.Size > uint.MaxValue)
+                    throw new InvalidOperationException("Stream is too large.");
+                
+                using var reader = new DataReader(stream);
+                await reader.LoadAsync((uint)stream.Size);
+                
+                
+                cover = new byte[(int)stream.Size];
+                reader.ReadBytes(cover);
+            }
+            
         }
         
         Console.WriteLine(sb.ToString());

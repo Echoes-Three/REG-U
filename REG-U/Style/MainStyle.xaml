@@ -3,8 +3,93 @@
     
     <FontFamily x:Key="JetBrainsMono">/Vertex;component/Assets/Typeface/JetBrainsMono-2.304/fonts/ttf/#JetBrains Mono</FontFamily>
     
-    <Color x:Key="Origin01">#005EFF</Color>
+    <Color x:Key="ElectricAqua-O1">#005EFF</Color>
+    <Color x:Key="Chartreuse-O2">#c0fe05</Color>
     
-    <SolidColorBrush x:Key="Origin01Brush" Color="{StaticResource Origin01}"/>
+    <Color x:Key="SilkPolymer">#DADADA</Color>
+    <Color x:Key="SyntheticFiber">#B1B1B1</Color>
+    <Color x:Key="Silicon-014">#333333</Color>
+    
+    <SolidColorBrush x:Key="ElectricAqua-O1Brush" Color="{StaticResource ElectricAqua-O1}"/>
+    
+    <SolidColorBrush x:Key="SilkPolymerBrush" Color="{StaticResource SilkPolymer}"/>
+    <SolidColorBrush x:Key="SyntheticFiberBrush" Color="{StaticResource SyntheticFiber}"/>
+    <SolidColorBrush x:Key="Silicon-014Brush" Color="{StaticResource Silicon-014}"/>
+    
+    <!--Basic Button Style-->
+    <Style x:Key="BasicButton" TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{StaticResource JetBrainsMono}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{StaticResource SilkPolymerBrush}"/>
+        
+        <!--Removes Default Style-->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Background" Background="{TemplateBinding Background}">
+                        <ContentPresenter
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <EventTrigger RoutedEvent="Button.Click">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation
+                                        Storyboard.TargetName="Background"
+                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                        To="{StaticResource Chartreuse-O2}"
+                                        Duration="0:0:0.1"
+                                        AutoReverse="True"
+                                        FillBehavior="Stop"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!--Basic ToggleButton Style-->
+    <Style x:Key="BasicToggleButton" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{StaticResource SilkPolymerBrush}"/>
+        
+        <!--Removes Default Style-->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Background" Background="{TemplateBinding Background}">
+                        <ContentPresenter
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <EventTrigger RoutedEvent="Button.Click">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation
+                                        Storyboard.TargetName="Background"
+                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                        To="{StaticResource Chartreuse-O2}"
+                                        Duration="0:0:0.1"
+                                        AutoReverse="True"
+                                        FillBehavior="Stop"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        
+    </Style>
     
 </ResourceDictionary>
