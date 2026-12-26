@@ -1,0 +1,112 @@
+<UserControl x:Class="REG_U.View.MediaSessionTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:view="clr-namespace:REG_U.View"
+             mc:Ignorable="d"
+             d:DesignHeight="168" d:DesignWidth="280"
+             d:DataContext="{d:DesignInstance Type=view:MediaSessionTab}">
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/> <!--Title Card-->
+            <RowDefinition Height="5"/> <!--Spacer-->
+            <RowDefinition Height="143"/> <!--Cards-->
+        </Grid.RowDefinitions>
+        
+        <Border 
+        Grid.Row="0"
+        Background="{StaticResource ElectricAqua-O1Brush}"
+        CornerRadius="3,3,0,0"/> <!--Title Card Background-->
+        
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/> <!--Title-->
+                <ColumnDefinition Width="160"/>  <!--VE-->
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock 
+                Grid.Column="0"
+                Text="MEDIA"
+                FontFamily="{StaticResource JetBrainsMono}"
+                FontSize="13"
+                FontWeight="Bold"
+                Foreground="{StaticResource SilkPolymerBrush}"
+                Margin="5,0,0,0"
+                VerticalAlignment="Center"/> <!--Title-->
+            
+            <Grid 
+                Grid.Column="0"
+                Grid.ColumnSpan="2">
+                
+                <Rectangle
+                    Width="60"
+                    Height="5"
+                    Margin="0,0,0,2"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource SilkPolymerBrush}"/> <!--VE-->
+                <Rectangle
+                    Width="60"
+                    Height="5"
+                    Margin="0,0,0,12"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource SilkPolymerBrush}"/> <!--VE-->
+                
+                <Rectangle
+                    Width="20"
+                    Height="5"
+                    Margin="0,0,60,7"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource SilkPolymerBrush}"/> <!--VE-->
+                <Rectangle
+                    Width="20"
+                    Height="5"
+                    Margin="0,0,140,7"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource SilkPolymerBrush}"/> <!--VE-->
+                
+                <Rectangle
+                    Width="60"
+                    Height="5"
+                    Margin="0,0,80,2"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource SilkPolymerBrush}"/> <!--VE-->
+                <Rectangle
+                    Width="60"
+                    Height="5"
+                    Margin="0,0,80,12"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource SilkPolymerBrush}"/> <!--VE-->
+            </Grid> <!--VE-->
+            
+        </Grid> <!--Top Bar-->
+        
+        
+        <ScrollViewer 
+            Grid.Row="2" 
+            VerticalScrollBarVisibility="Auto">
+            
+            <ScrollViewer.Resources>
+                <Style TargetType="{x:Type ScrollBar}">
+                    <Setter Property="Width" Value="0"/>
+                    <Setter Property="MinWidth" Value="0"/>
+                </Style>
+            </ScrollViewer.Resources> <!--Hide Scrollbar-->
+            
+            <ItemsControl ItemsSource="{Binding }">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <view:MediaSessionCard/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+        </ScrollViewer> <!--Cards-->
+    </Grid>
+</UserControl>

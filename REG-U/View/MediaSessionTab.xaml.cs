@@ -2,9 +2,9 @@ using System.Windows.Controls;
 
 namespace REG_U.View;
 
-public partial class SessionCard : UserControl
+public partial class MediaSessionTab : UserControl
 {
-    public SessionCard()
+    public MediaSessionTab()
     {
         InitializeComponent();
     }

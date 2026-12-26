@@ -1,62 +1,36 @@
-﻿using System.Text;
-using System.Windows;using System.Windows.Controls;
-using Windows.Media.Control;
-using Windows.Storage.Streams;
-using DataReader = Windows.Storage.Streams.DataReader;
+﻿using REG_U.ViewModels;
+using System.Windows;
+using REG_U.MVVM;
 
 namespace REG_U.View;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     public MainWindow()
     {
         InitializeComponent();
-        RequestSessions();
+  
+        var mainWindowVm = new MainWindowVm();
+        mainWindowVm.RequestToggle += (s, e) => ChangeVisibility();
+        DataContext = mainWindowVm;
+        
     }
-
-    private async void RequestSessions()
+    
+    private void ChangeVisibility()
     {
-        var manager = await GlobalSystemMediaTransportControlsSessionManager.RequestAsync();
-        var sessions = manager.GetSessions();
         
-        var sb = new StringBuilder();
-        sb.AppendLine($"Active sessions: {sessions.Count}");
-        sb.AppendLine();
-        
-        Byte[] cover;
-        
-        Console.WriteLine(sb.ToString());
-        
-        foreach (var session in sessions)
+        switch (WindowState)
         {
-            var info = await session.TryGetMediaPropertiesAsync();
-            var thumbnailRef =  info?.Thumbnail;
-
-            sb.AppendLine($"App:    {session.SourceAppUserModelId}");
-            //Get Title Cover
-            sb.AppendLine($"Title:  {info.Title}");
-            sb.AppendLine($"Artist: {info.Artist}");
-            //Get availability of media controls for controlling which UI will be used
-            sb.AppendLine();
-
-            if (thumbnailRef != null)
-            {
-                using IRandomAccessStream stream = await thumbnailRef.OpenReadAsync();
-
-                if (stream.Size > uint.MaxValue)
-                    throw new InvalidOperationException("Stream is too large.");
-                
-                using var reader = new DataReader(stream);
-                await reader.LoadAsync((uint)stream.Size);
-                
-                
-                cover = new byte[(int)stream.Size];
-                reader.ReadBytes(cover);
-            }
-            
+                case WindowState.Normal:
+                    Hide();
+                    WindowState = WindowState.Minimized;
+                    break;
+                case WindowState.Minimized:
+                    Show();
+                    WindowState = WindowState.Normal;
+                    Activate();
+                    break;
         }
-        
-        Console.WriteLine(sb.ToString());
-        
     }
+    
 }

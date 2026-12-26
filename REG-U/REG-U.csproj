@@ -19,6 +19,12 @@
 
     <ItemGroup>
         <Resource Include="Assets\Typeface\JetBrainsMono-2.304\fonts\ttf\*.ttf" />
+        <None Remove="Assets\Icons\Tray.ico" />
+        <Resource Include="Assets\Icons\Tray.ico" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="H.NotifyIcon.Wpf" Version="2.4.1" />
+    </ItemGroup>
+    
 </Project>

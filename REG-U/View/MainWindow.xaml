@@ -3,36 +3,36 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:REG_U"
-        xmlns:SessionOrigin="clr-namespace:REG_U.View"
+        xmlns:root="clr-namespace:REG_U.ViewModels"
+        xmlns:view="clr-namespace:REG_U.View"
         mc:Ignorable="d"
-        ShowInTaskbar="True"
-        Topmost="False"
         WindowStyle="None"
         ResizeMode="NoResize"
         AllowsTransparency="true"
-        Background="Transparent"
-        Title="MainWindow" Height="400" Width="300">
-    <Grid>
-        <ScrollViewer 
-                    Grid.Row="2" 
-                    VerticalScrollBarVisibility="Auto">
-                    
-                    <ScrollViewer.Resources>
-                        <Style TargetType="{x:Type ScrollBar}">
-                            <Setter Property="Width" Value="0"/>
-                            <Setter Property="MinWidth" Value="0"/>
-                        </Style>
-                    </ScrollViewer.Resources>
-                    
-                    <ItemsControl ItemsSource="{Binding Sessions}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <SessionOrigin:SessionCard/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    
-                </ScrollViewer> <!--Session Origin-->
+        Title="REG-U" Height="400" Width="300"
+        d:DataContext="{d:DesignInstance Type=root:MainWindowVm}">
+    
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    
+    
+    <Grid Background="Gray">
+        
+        <Border 
+            Background="{StaticResource Silicon-014Brush}"
+            CornerRadius="3"/>
+        
+        <tb:TaskbarIcon
+            xmlns:tb="clr-namespace:H.NotifyIcon;assembly=H.NotifyIcon.Wpf"
+            x:Name="TrayIcon"
+            IconSource="/Assets/Icons/Tray.ico"
+            ToolTipText="REG-U"
+            LeftClickCommand="{Binding ToggleVisibility}"/>
+        
+       <view:AppSessionTab 
+           Visibility="{Binding HasSessions, FallbackValue=true, Converter={StaticResource BoolToVis}}"/><!--Activities--> <!--Sessions-->
+        
     </Grid>
 </Window>

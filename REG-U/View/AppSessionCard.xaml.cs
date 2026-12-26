@@ -2,9 +2,9 @@ using System.Windows.Controls;
 
 namespace REG_U.View;
 
-public partial class SessionOrigin : UserControl
+public partial class AppSessionCard : UserControl
 {
-    public SessionOrigin()
+    public AppSessionCard()
     {
         InitializeComponent();
     }
